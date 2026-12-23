@@ -67,9 +67,9 @@ def payload():
                     "hangup_after_silence": 20, "trigger_user_online_message_after": 10,
                     "call_terminate": 300, "incremental_delay": 400, "number_of_words_for_interruption": 2,
                     "hangup_after_LLMCall": True,
-                    "call_cancellation_prompt": "End the call only after the agent has said goodbye, or the caller "
-                                                "has clearly said they need nothing else. Never end it while a "
-                                                "question is unanswered or a tool is running.",
+                    # The agent speaks its own goodbye, so Bolna adds none and the caller can't cancel it.
+                    "call_hangup_message": None, "interruptible_hangup_message": False,
+                    "call_cancellation_prompt": (HERE / "agent/hangup.md").read_text().strip(),
                 },
             }],
         },
@@ -98,7 +98,8 @@ def main(cmd):
         for r in runs.get("data", []) if isinstance(runs, dict) else runs:
             ms = (r.get("latency_data") or {}).get("time_to_first_audio")
             ttfa += [ms] if ms else []
-            print(r["id"], r["status"], r.get("conversation_duration"), "s", r.get("total_cost"), "cents", ms, "ms")
+            print(r["id"], r["status"], r.get("conversation_duration"), "s", r.get("total_cost"), "cents", ms, "ms",
+                  r.get("termination_reason"))
         if ttfa:
             print("first audio: median", statistics.median(ttfa), "ms, worst", max(ttfa), "ms")
     else:
