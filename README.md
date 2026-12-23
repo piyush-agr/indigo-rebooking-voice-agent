@@ -4,7 +4,7 @@ Mesa School of Business case study (MRS #4) by Piyush Agrawal, Section B, roll n
 
 Asha calls a passenger whose flight is cancelled, checks their PNR and last name, explains, and offers up to three flights with free seats. After a clear yes she rebooks one flight. If the passenger declines them all and says yes to a refund, she refunds instead. She never does both.
 
-**Status:** agent ID `TODO`, web-call link `TODO`. Results are in [TEST_LOG.md](TEST_LOG.md).
+**Status:** agent created on Bolna; its ID is shared in the submission form. Web-call link: `TODO`. Results are in [TEST_LOG.md](TEST_LOG.md).
 
 ## How it works
 
@@ -44,7 +44,7 @@ The backend call (`rebook_flight` or `refund_booking`) is the last action. There
 Needs Python 3.9 or newer, with no packages to install.
 
 1. Create `.env` (gitignored) with `BOLNA_API_KEY=` and `MESA_CLASS_KEY=`.
-2. Run `python3 bolna.py voices`, pick a voice, and save it as `agent/voice.json`.
+2. `agent/voice.json` holds the voice (Anika, ElevenLabs Flash v2.5). To change it, run `python3 bolna.py voices` and edit the file.
 3. Run `python3 bolna.py create`, then add the returned ID to `.env` as `BOLNA_AGENT_ID=`.
 4. Run `python3 bolna.py get` to read it back, and `python3 bolna.py logs` for cost and delay.
 
@@ -66,7 +66,7 @@ The script never places a call.
 - **Model end date:** Bolna says `gpt-4.1-mini` [stops working on 31 Dec 2026](https://www.bolna.ai/docs/migrating-to-gemma/overview). The agent needs another model after that.
 - **Consent is enforced by the prompt**, not by the API. A production version should have the backend reject an action that has no recorded confirmation.
 - **Verification happens only in `get_booking`.** The mock API accepts a PNR alone for alternatives, rebooking and refunds, so the prompt is what keeps an unverified caller out. Production needs the backend to check a verification token on every call, plus a stronger check than PNR and last name.
-- **English only.** Hindi and other languages are not built.
+- **English only.** Hindi and other languages are not built. Bolna rejects `en-IN` for nova-3, so speech to text runs on `en`.
 - **Slow API:** the mock API has no slow mode, so test 14 cannot be fully triggered.
 
 ## Welcome message

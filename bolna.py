@@ -56,7 +56,7 @@ def payload():
                                                  "max_tokens": 150, "temperature": 0.2}},
                     "synthesizer": synth,
                     "transcriber": {"provider": "deepgram", "model": "nova-3",
-                                    "language": ENV.get("STT_LANG", "en-IN"), "stream": True,
+                                    "language": "en", "stream": True,
                                     "encoding": "linear16", "sampling_rate": 16000, "endpointing": 250,
                                     "keywords": "PNR,IndiGo,Sharma,Gupta,Das,refund,rebook"},
                     "input": {"provider": "plivo", "format": "wav"},
@@ -65,7 +65,7 @@ def payload():
                 },
                 "task_config": {
                     "hangup_after_silence": 20, "trigger_user_online_message_after": 10,
-                    "call_terminate": 300, "number_of_words_for_interruption": 2,
+                    "call_terminate": 300, "incremental_delay": 400, "number_of_words_for_interruption": 2,
                     "hangup_after_LLMCall": True,
                     "call_cancellation_prompt": "End the call only after the agent has said goodbye, or the caller "
                                                 "has clearly said they need nothing else. Never end it while a "

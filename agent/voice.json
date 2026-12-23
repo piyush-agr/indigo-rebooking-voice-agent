@@ -1,0 +1,11 @@
+{
+  "provider": "elevenlabs",
+  "provider_config": {
+    "voice": "Anika - Customer Care Agent",
+    "voice_id": "90ipbRoKi4CpHXvKVtl0",
+    "model": "eleven_flash_v2_5"
+  },
+  "stream": true,
+  "buffer_size": 100,
+  "audio_format": "wav"
+}
