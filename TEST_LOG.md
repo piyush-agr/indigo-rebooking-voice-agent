@@ -1,6 +1,6 @@
 # Test log
 
-Only real results go here, from chats, calls or Bolna execution logs. Nothing has been run against the agent yet.
+Only real results go here, from chats, calls or Bolna execution logs. Passed so far: 3 of 18, all in Chat. Voice calls are still to come.
 
 ## Mock API checks (23 Dec 2026, one request each)
 
@@ -14,9 +14,9 @@ Only real results go here, from chats, calls or Bolna execution logs. Nothing ha
 
 | # | Test | Result | Evidence |
 |---|---|---|---|
-| 1 | Happy rebook | TODO | |
-| 2 | Wrong last name | TODO | |
-| 3 | Verify fails twice | TODO | |
+| 1 | Happy rebook | Pass (chat) | `335b62d6`: rebook_flight ran once, after "yes"; 6E 453, seat 14C; `agent_ended_call` |
+| 2 | Wrong last name | Pass (chat) | `1cb4c165`: 404, shared nothing, asked to spell both |
+| 3 | Verify fails twice | Pass (chat) | `1cb4c165`: handoff line with reason, then `agent_ended_call` |
 | 4 | PNR said with spaces | TODO | |
 | 5 | Full option hidden | TODO | |
 | 6 | Asks for the full flight | TODO | |
