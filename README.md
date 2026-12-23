@@ -65,7 +65,7 @@ The script never places a call.
 
 - **Model end date:** Bolna says `gpt-4.1-mini` [stops working on 31 Dec 2026](https://www.bolna.ai/docs/migrating-to-gemma/overview). The agent needs another model after that.
 - **Consent is enforced by the prompt**, not by the API. A production version should have the backend reject an action that has no recorded confirmation.
-- **Verification is PNR plus last name only.** Production should add a stronger check.
+- **Verification happens only in `get_booking`.** The mock API accepts a PNR alone for alternatives, rebooking and refunds, so the prompt is what keeps an unverified caller out. Production needs the backend to check a verification token on every call, plus a stronger check than PNR and last name.
 - **English only.** Hindi and other languages are not built.
 - **Slow API:** the mock API has no slow mode, so test 14 cannot be fully triggered.
 

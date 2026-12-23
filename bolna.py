@@ -19,6 +19,13 @@ if (HERE / ".env").exists():
             ENV[k.strip()] = v.strip().strip("'\"")
 
 
+def redact(text):
+    for k in ("BOLNA_API_KEY", "MESA_CLASS_KEY"):
+        if ENV.get(k):
+            text = text.replace(ENV[k], f"<{k}>")
+    return text
+
+
 def api(method, path, body=None):
     req = urllib.request.Request(
         "https://api.bolna.ai" + path, method=method,
@@ -27,7 +34,7 @@ def api(method, path, body=None):
     try:
         return json.load(urllib.request.urlopen(req, timeout=60))
     except urllib.error.HTTPError as e:
-        sys.exit(f"{method} {path} -> {e.code}: {e.read().decode()[:600]}")
+        sys.exit(f"{method} {path} -> {e.code}: {redact(e.read().decode())[:600]}")
 
 
 def payload():
@@ -82,10 +89,9 @@ def main(cmd):
                     if v.get("gender") == "female" and "ind" in str(v.get("accent")).lower():
                         print(p["slug"], m["model_id"], v["voice_id"], v["name"], v.get("use_case"), sep=" | ")
     elif cmd == "create":
-        print(api("PUT", "/v2/agent/" + aid, payload()) if aid else api("POST", "/v2/agent", payload()))
+        print(redact(str(api("PUT", "/v2/agent/" + aid, payload()) if aid else api("POST", "/v2/agent", payload()))))
     elif cmd == "get":
-        out = json.dumps(api("GET", "/v2/agent/" + aid), indent=2)
-        print(out.replace(ENV["MESA_CLASS_KEY"], "<MESA_CLASS_KEY>"))
+        print(redact(json.dumps(api("GET", "/v2/agent/" + aid), indent=2)))
     elif cmd == "logs":
         runs = api("GET", f"/v2/agent/{aid}/executions")
         ttfa = []
