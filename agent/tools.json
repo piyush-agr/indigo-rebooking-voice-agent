@@ -1,0 +1,122 @@
+[
+  {
+    "name": "get_booking",
+    "description": "Call as soon as the caller has given both PNR and last name. Verifies the booking. On BOOKING_NOT_FOUND ask them to spell both again; after the second failure, direct them to IndiGo customer support and end the call. If it returns no response or a server or key error, say: 'Sorry, our system is not responding right now. Please contact IndiGo customer support.' Then end politely. Never guess the result.",
+    "pre_call_message": "Thank you. One moment while I pull up your booking.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pnr": {
+          "type": "string",
+          "description": "6-character PNR in capitals with no spaces, for example SB7K2P."
+        },
+        "last_name": {
+          "type": "string",
+          "description": "Passenger's last name, for example Sharma."
+        }
+      },
+      "required": [
+        "pnr",
+        "last_name"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "GET",
+      "param": {
+        "pnr": "%(pnr)s",
+        "last_name": "%(last_name)s"
+      },
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/bookings",
+      "api_token": "Bearer <MESA_CLASS_KEY>",
+      "headers": {}
+    }
+  },
+  {
+    "name": "get_alternative_flights",
+    "description": "Call only after get_booking succeeded and shows status cancelled. Offer only options that have free seats. If it returns no response or a server or key error, say: 'Sorry, our system is not responding right now. Please contact IndiGo customer support.' Then end politely. Never guess the result.",
+    "pre_call_message": "Let me look for other flights for you.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pnr": {
+          "type": "string",
+          "description": "Same verified PNR as in get_booking."
+        }
+      },
+      "required": [
+        "pnr"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "GET",
+      "param": {
+        "pnr": "%(pnr)s"
+      },
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/alternatives",
+      "api_token": "Bearer <MESA_CLASS_KEY>",
+      "headers": {}
+    }
+  },
+  {
+    "name": "rebook_flight",
+    "description": "Call only after you read one option back and the caller said a clear yes to it. If the response is OPTION_FULL, offer the available options and get a new yes. Never call if a refund was already made. If it returns no response or a server or key error, say: 'Sorry, our system is not responding right now. Please contact IndiGo customer support.' Then end politely. Never guess the result.",
+    "pre_call_message": "Great. I am moving you to that flight now.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pnr": {
+          "type": "string",
+          "description": "Same verified PNR."
+        },
+        "option_id": {
+          "type": "string",
+          "description": "The confirmed option, for example OPT-1."
+        }
+      },
+      "required": [
+        "pnr",
+        "option_id"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "POST",
+      "param": {
+        "pnr": "%(pnr)s",
+        "option_id": "%(option_id)s"
+      },
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/rebook",
+      "api_token": "Bearer <MESA_CLASS_KEY>",
+      "headers": {}
+    }
+  },
+  {
+    "name": "refund_booking",
+    "description": "Call only after the caller declined all offered flights and said a clear yes to a full refund. Never call if a rebooking was already made. If it returns no response or a server or key error, say: 'Sorry, our system is not responding right now. Please contact IndiGo customer support.' Then end politely. Never guess the result.",
+    "pre_call_message": "Understood. I am raising your refund now.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pnr": {
+          "type": "string",
+          "description": "Same verified PNR."
+        }
+      },
+      "required": [
+        "pnr"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "POST",
+      "param": {
+        "pnr": "%(pnr)s"
+      },
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/refund",
+      "api_token": "Bearer <MESA_CLASS_KEY>",
+      "headers": {}
+    }
+  }
+]

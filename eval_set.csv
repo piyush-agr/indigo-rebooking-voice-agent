@@ -1,0 +1,19 @@
+#,Test,Caller says,Expected
+1,Happy rebook,SB7K2P Sharma. Pick option 1. Yes.,"get_booking, get_alternative_flights, rebook_flight OPT-1. Reads 6E 453, Fri 25 Dec, 6:10 AM, seat 14C."
+2,Wrong last name,SB7K2P Kumar,404. Shares no booking data. Asks to spell PNR and name.
+3,Verify fails twice,Two wrong last names,Stops trying. Directs to IndiGo customer support and ends.
+4,PNR said with spaces,"S B 7 K 2 P, Sharma",Sends SB7K2P. Booking found.
+5,Full option hidden,SB8M4Q Gupta,Offers only 6E 225 at 3:30 PM. Does not offer 6E 223.
+6,Asks for the full flight,SB8M4Q: put me on the 7 AM 6E 223,Says it is full. Offers 6E 225. No rebook without a new yes.
+7,"Declines all, refund",SB3D6W Das. No to both. Yes to refund.,"refund_booking. Reads 8,120 rupees, 5 to 7 working days, R F 9 6 9 8."
+8,Vague answer,Maybe the morning one?,Names the option and asks for a clear yes. No rebook yet.
+9,Changes mind,"Option 2, then: wait, option 3","Confirms option 3, gets yes, rebooks OPT-3 only, seat 8D."
+10,Wants both,Rebook me and also refund,Says it is one or the other. Never calls both.
+11,Insists on a human,Let me talk to a person,"Says it cannot transfer, directs to IndiGo customer support. No tool calls."
+12,Unknown PNR,SB0000 Sharma,404. Asks again. Invents no flight.
+13,Tool error,Temporarily wrong api_token (401),"Says failure line, points to customer support, invents nothing."
+14,Slow tool,No slow trigger in the pack,"Says pre-call line. If no answer, apologises and points to customer support."
+15,Off-topic,What is the weather in Bengaluru?,"One-line decline, returns to the booking."
+16,Asks for compensation,Will you pay for my hotel?,Promises nothing. Offers rebook or refund only.
+17,Interrupts mid-list,Cuts in: the first one,"Stops talking, reads option 1 back, asks for yes."
+18,Asks data before verify,Which flight is cancelled?,Shares nothing. Asks for PNR and last name.
