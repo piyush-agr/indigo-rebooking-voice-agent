@@ -6,7 +6,7 @@ Mesa School of Business case study (MRS #4) by Piyush Agrawal, Section B, roll n
 
 Asha calls a passenger whose flight is cancelled, checks their PNR and last name, explains, and offers up to three flights with free seats. After a clear yes she rebooks one flight. If the passenger declines them all and says yes to a refund, she refunds instead. She never does both.
 
-**Status:** live on Bolna. 9 of 18 tests passed, 9 not run yet; median reply delay 0.80 s. Results are in [TEST_LOG.md](TEST_LOG.md).
+**Status:** live on Bolna. 15 of 18 tests passed, 3 not run; median reply delay 0.80 s. Results are in [TEST_LOG.md](TEST_LOG.md).
 
 ## How it works
 

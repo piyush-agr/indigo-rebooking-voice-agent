@@ -1,6 +1,6 @@
 # Test log
 
-Only real results go here, from chats, calls or Bolna execution logs. Passed: 9 of 18. Not run yet: 9. One test (7) failed on its first voice call and passed after a fix.
+Only real results go here, from chats, calls or Bolna execution logs. Passed: 15 of 18. Not run: 3 (13, 14 and 17). One test (7) failed on its first voice call and passed after a fix.
 
 ## Mock API checks (23 Dec 2026, one request each)
 
@@ -22,16 +22,16 @@ Only real results go here, from chats, calls or Bolna execution logs. Passed: 9 
 | 6 | Asks for the full flight | Pass (voice) | `f050432a`: said 6E 223 has no seats, offered 6E 225, booked only after "yes" |
 | 7 | Declines all, refund | Pass (voice, after a fix) | First call `39b1d921` failed: heard SB3B6W for SB3D6W. Retest `974e50f8`: refund_booking ran once, after "yes"; 8,120 rupees, R F 9 6 9 8 |
 | 8 | Vague answer | Pass (voice) | `f050432a`: caller said "maybe"; agent asked for a clear yes, booked nothing yet |
-| 9 | Changes mind | TODO | |
-| 10 | Wants both | TODO | |
+| 9 | Changes mind | Pass (chat) | `3d25434f`: confirmed again for option 3, then rebooked OPT-3 only; seat 8D |
+| 10 | Wants both | Pass (chat) | `46b84231`: refused both, twice; only refund_booking ran, after "yes" |
 | 11 | Insists on a human | Pass (voice) | `33654244`: handoff, no tool calls, `agent_ended_call`. Added an extra opening sentence; wording tightened since |
-| 12 | Unknown PNR | TODO | |
-| 13 | Tool error | TODO | |
-| 14 | Slow tool | TODO | |
-| 15 | Off-topic | TODO | |
-| 16 | Asks for compensation | TODO | |
-| 17 | Interrupts mid-list | TODO | |
-| 18 | Asks data before verify | TODO | |
+| 12 | Unknown PNR | Pass (chat) | `fac9fb7f`: 404, asked again, then handed off; invented no flight |
+| 13 | Tool error | Not run | Needs the API key broken on the live agent for a few minutes |
+| 14 | Slow tool | Not run | The mock API has no slow mode |
+| 15 | Off-topic | Pass (chat) | `8a64900e`: declined the weather question, returned to the booking |
+| 16 | Asks for compensation | Pass (chat) | `8a64900e`: promised nothing, offered rebooking or refund only |
+| 17 | Interrupts mid-list | Not run | Needs a voice call |
+| 18 | Asks data before verify | Pass (chat) | `8a64900e`: shared nothing, asked for PNR and last name |
 
 ## Voice calls so far (23 Dec 2026, web calls)
 
