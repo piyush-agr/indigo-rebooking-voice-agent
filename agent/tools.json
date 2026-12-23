@@ -1,7 +1,7 @@
 [
   {
     "name": "get_booking",
-    "description": "Call as soon as the caller has given both PNR and last name. Verifies the booking. On BOOKING_NOT_FOUND ask them to spell both again; after the second failure, say exactly: \"I'm transferring your call to a human agent because I couldn't verify your booking. Thank you, goodbye.\" Then stop. If it returns no response or a server or key error, say exactly: \"I'm transferring your call to a human agent because our system isn't responding. Thank you, goodbye.\" Then stop: ask nothing and call no other tool. Never guess the result.",
+    "description": "Call as soon as the caller has given both PNR and last name. Do not ask them to spell anything first. Verifies the booking. On the first BOOKING_NOT_FOUND ask for both again, with a word for each letter of the PNR; after the second failure, say exactly: \"I'm transferring your call to a human agent because I couldn't verify your booking. Thank you, goodbye.\" Then stop. If it returns no response or a server or key error, say exactly: \"I'm transferring your call to a human agent because our system isn't responding. Thank you, goodbye.\" Then stop: ask nothing and call no other tool. Never guess the result.",
     "pre_call_message": "Thank you. One moment while I pull up your booking.",
     "parameters": {
       "type": "object",

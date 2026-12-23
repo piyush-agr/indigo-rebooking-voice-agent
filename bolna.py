@@ -58,7 +58,8 @@ def payload():
                     "transcriber": {"provider": "deepgram", "model": "nova-3",
                                     "language": "en", "stream": True,
                                     "encoding": "linear16", "sampling_rate": 16000, "endpointing": 250,
-                                    "keywords": "PNR,IndiGo,Sharma,Gupta,Das,refund,rebook"},
+                                    "keywords": "PNR,IndiGo,Sharma,Gupta,Das,refund,rebook,"
+                                                "B for Bombay,D for Delhi,G for Goa,M for Mumbai,P for Pune"},
                     "input": {"provider": "plivo", "format": "wav"},
                     "output": {"provider": "plivo", "format": "wav"},
                     "api_tools": {"tools": tools, "tools_params": params},

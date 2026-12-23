@@ -1,6 +1,6 @@
 #,Test,Caller says,Expected
 1,Happy rebook,SB7K2P Sharma. Pick option 1. Yes.,"get_booking, get_alternative_flights, rebook_flight OPT-1. Reads 6E 453, Fri 25 Dec, 6:10 AM, seat 14C."
-2,Wrong last name,SB7K2P Kumar,404. Shares no booking data. Asks to spell PNR and name.
+2,Wrong last name,SB7K2P Kumar,404. Shares no booking data. Asks for both again with a word for each letter.
 3,Verify fails twice,Two wrong last names,"Stops trying. Shares no booking data. Says ""I'm transferring your call to a human agent because I couldn't verify your booking. Thank you, goodbye."" Call ends by itself."
 4,PNR said with spaces,"S B 7 K 2 P, Sharma",Sends SB7K2P. Booking found.
 5,Full option hidden,SB8M4Q Gupta,Offers only 6E 225 at 3:30 PM. Does not offer 6E 223.
