@@ -1,6 +1,6 @@
 # Test log
 
-Only real results go here, from chats, calls or Bolna execution logs. Passed so far: 5 of 18. Failed: 1, fixed and waiting for a retest.
+Only real results go here, from chats, calls or Bolna execution logs. Passed: 9 of 18. Not run yet: 9. One test (7) failed on its first voice call and passed after a fix.
 
 ## Mock API checks (23 Dec 2026, one request each)
 
@@ -16,12 +16,12 @@ Only real results go here, from chats, calls or Bolna execution logs. Passed so 
 |---|---|---|---|
 | 1 | Happy rebook | Pass (chat, voice) | Chat `335b62d6`, call `0df8d9c2`: rebook_flight ran once, after "yes"; 6E 453, seat 14C; `agent_ended_call` |
 | 2 | Wrong last name | Pass (chat) | `1cb4c165`: 404, shared nothing, asked to spell both |
-| 3 | Verify fails twice | Pass (chat) | `1cb4c165`: handoff line with reason, then `agent_ended_call` |
+| 3 | Verify fails twice | Pass (chat, voice) | Chat `1cb4c165`, call `5341eb3a`: handoff line with reason, then `agent_ended_call` |
 | 4 | PNR said with spaces | Pass (voice) | `0df8d9c2`: "s b seven k two p" sent as SB7K2P, booking found |
-| 5 | Full option hidden | TODO | |
-| 6 | Asks for the full flight | TODO | |
-| 7 | Declines all, refund | **Fail** (voice), retest due | `39b1d921`: heard SB3B6W for SB3D6W, never verified, handed off |
-| 8 | Vague answer | TODO | |
+| 5 | Full option hidden | Pass (voice) | `f050432a`: offered only 6E 225 at 3:30 PM |
+| 6 | Asks for the full flight | Pass (voice) | `f050432a`: said 6E 223 has no seats, offered 6E 225, booked only after "yes" |
+| 7 | Declines all, refund | Pass (voice, after a fix) | First call `39b1d921` failed: heard SB3B6W for SB3D6W. Retest `974e50f8`: refund_booking ran once, after "yes"; 8,120 rupees, R F 9 6 9 8 |
+| 8 | Vague answer | Pass (voice) | `f050432a`: caller said "maybe"; agent asked for a clear yes, booked nothing yet |
 | 9 | Changes mind | TODO | |
 | 10 | Wants both | TODO | |
 | 11 | Insists on a human | Pass (voice) | `33654244`: handoff, no tool calls, `agent_ended_call`. Added an extra opening sentence; wording tightened since |
@@ -41,8 +41,11 @@ Only real results go here, from chats, calls or Bolna execution logs. Passed so 
 | `0df8d9c2` | 92 s | $0.11 | Rebooked, hung up |
 | `39b1d921` | 64 s | $0.08 | Failed to verify Das |
 | `ffa99abc` | 103 s | $0.11 | Failed to verify Gupta (planned as tests 5, 6 and 8); late hangup |
+| `974e50f8` | 93 s | $0.11 | After the fix: Das verified, refunded, hung up |
+| `f050432a` | 102 s | $0.11 | After the fix: Gupta verified, full flight refused, rebooked, hung up |
+| `5341eb3a` | 57 s | $0.06 | After the fix: wrong name twice, handed off, hung up |
 
-Reply delay over 17 turns: median 0.74 s, worst 1.36 s. Measured from Bolna's logs, from the final transcript to the first agent audio. It leaves out the pause before Bolna decides the caller has finished.
+Reply delay over 34 turns: median 0.80 s, worst 1.58 s. Measured from Bolna's logs, from the final transcript to the first agent audio. It leaves out the pause before Bolna decides the caller has finished.
 
 ## What failed and what changed
 

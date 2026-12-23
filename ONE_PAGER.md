@@ -6,9 +6,11 @@ Mesa case study on mock data. Not affiliated with IndiGo.
 
 | Metric | Value |
 |---|---|
-| Median delay per turn | TODO |
-| Worst delay per turn | TODO |
-| Cost per call | TODO |
+| Median delay per turn | 0.80 s |
+| Worst delay per turn | 1.58 s |
+| Cost per completed call | $0.11 (three calls of 92 to 102 s, average 96 s) |
+
+From seven web calls and 34 agent replies on 23 Dec 2026. Delay runs from the final transcript to the first agent audio, so it leaves out the pause before Bolna decides the caller has finished. These were browser calls in quiet conditions; phone calls may cost and sound different.
 
 ## Why it matters
 
@@ -21,7 +23,7 @@ Mesa case study on mock data. Not affiliated with IndiGo.
 | | Human | Voice agent |
 |---|---|---|
 | Rate | [$8 to $15 per productive hour](https://www.hivedesk.com/blog/outsourcing/bpo-pricing-guide-2026) | [$0.04 to $0.06 per minute](https://www.bolna.ai/docs/get-started/what-it-costs) |
-| 4-minute call | $0.53 to $1.00 | $0.16 to $0.24 |
-| 9.82 lakh calls, at the midpoint | about $753,000 | about $196,000 |
+| 96-second call | $0.21 to $0.40 | $0.11 (measured) |
+| 9.82 lakh calls, human at the midpoint | about $301,000 | about $108,000 |
 
-The 4-minute length is an assumption. It will be replaced with the measured call length.
+It assumes a human would take the same 96 seconds. A longer human call would widen the gap.

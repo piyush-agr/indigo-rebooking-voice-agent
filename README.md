@@ -6,7 +6,7 @@ Mesa School of Business case study (MRS #4) by Piyush Agrawal, Section B, roll n
 
 Asha calls a passenger whose flight is cancelled, checks their PNR and last name, explains, and offers up to three flights with free seats. After a clear yes she rebooks one flight. If the passenger declines them all and says yes to a refund, she refunds instead. She never does both.
 
-**Status:** agent created on Bolna; its ID is shared in the submission form. Web-call link: `TODO`. Results are in [TEST_LOG.md](TEST_LOG.md).
+**Status:** live on Bolna. 9 of 18 tests passed, 9 not run yet; median reply delay 0.80 s. Results are in [TEST_LOG.md](TEST_LOG.md).
 
 ## How it works
 
@@ -85,6 +85,7 @@ The script never places a call.
 - **Hangup is decided by a model**, and Bolna says prompt-based hangup may not be 100% accurate.
 - **Consent is enforced by the prompt**, not by the API. A production version should have the backend reject an action that has no recorded confirmation.
 - **Verification happens only in `get_booking`.** The mock API accepts a PNR alone for alternatives, rebooking and refunds, so the prompt is what keeps an unverified caller out. Production needs the backend to check a verification token on every call, plus a stronger check than PNR and last name.
+- **Similar letters can be misheard.** One call heard "D" as "B". On a miss Asha asks for a word per letter, which worked on retest.
 - **English only.** Hindi and other languages are not built. Bolna rejects `en-IN` for nova-3, so speech to text runs on `en`.
 - **Slow API:** the mock API has no slow mode, so test 14 cannot be fully triggered.
 
