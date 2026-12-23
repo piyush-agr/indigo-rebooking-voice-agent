@@ -1,5 +1,7 @@
 # IndiGo flight rebooking voice agent
 
+**Try it:** https://piyush-agr.github.io/indigo-rebooking-voice-agent/ (browser voice call, 10 calls a day)
+
 Mesa School of Business case study (MRS #4) by Piyush Agrawal, Section B, roll no. 44. It runs on mock data and is not affiliated with IndiGo.
 
 Asha calls a passenger whose flight is cancelled, checks their PNR and last name, explains, and offers up to three flights with free seats. After a clear yes she rebooks one flight. If the passenger declines them all and says yes to a refund, she refunds instead. She never does both.
@@ -68,6 +70,7 @@ The script never places a call.
 
 | File | What it is |
 |---|---|
+| `docs/` | Public call page (Bolna web widget with a limited public key) |
 | `agent/` | Welcome message, prompt, hangup condition, voice and tool JSON |
 | `bolna.py` | Creates the agent and reads its logs |
 | `eval_set.csv` | 18 test cases |

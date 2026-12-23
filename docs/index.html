@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Talk to Asha: flight rebooking demo</title>
+<style>
+  body { font: 17px/1.5 Arial, Helvetica, sans-serif; color: #111; background: #fff; max-width: 640px; margin: 0 auto; padding: 48px 20px; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 12px; }
+  h2 { font-size: 19px; margin: 36px 0 8px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid #ddd; vertical-align: top; }
+  bolna-widget { display: block; margin: 28px 0; }
+  .note { color: #555; font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Talk to Asha</h1>
+  <p>Asha calls passengers whose flight was cancelled, then rebooks or refunds them after a clear yes. You play the passenger.</p>
+
+  <bolna-widget agent-id="18c2f8cf-bfcd-47c4-b8c1-1296e73ef731" public-key="pk_1ddd09bbeacef61cf26664e6d0b06a50" variant="card" heading="Start the call" subheading="Allow the microphone, then speak in English" color="#c93413"></bolna-widget>
+
+  <h2>Test bookings</h2>
+  <table>
+    <tr><th>PNR</th><th>Last name</th><th>Try</th></tr>
+    <tr><td>SB7K2P</td><td>Sharma</td><td>Pick the first flight, then say yes</td></tr>
+    <tr><td>SB3D6W</td><td>Das</td><td>Decline every flight, then take the refund</td></tr>
+    <tr><td>SB8M4Q</td><td>Gupta</td><td>Ask for the 7 AM flight, which is full</td></tr>
+  </table>
+  <p>You can also ask for a person. Asha says she is transferring you and ends the call; no live line is connected.</p>
+
+  <p class="note">Calls last up to 4 minutes, one at a time, 10 a day. If the line is busy, try again shortly. Use headphones if you can.</p>
+  <p class="note">Student case study for Mesa School of Business, on mock data. Not affiliated with or endorsed by IndiGo. Do not share real personal details. <a href="https://github.com/piyush-agr/indigo-rebooking-voice-agent">Code and test log</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" integrity="sha384-bVDntwW2BXmjLeEDeBjPVvv3VFLS3C/5xHY6HtzLRycj6SQPLZzjchOVn7gN7m1q" crossorigin="anonymous" async></script>
+</body>
+</html>
